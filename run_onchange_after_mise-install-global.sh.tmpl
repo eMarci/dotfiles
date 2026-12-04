@@ -3,6 +3,6 @@
 # mise.lock hash: {{ include "dot_config/mise/mise.lock" | sha256sum }}
 cd ~
 mise install
-mise activate bash
-mise completions bash
+eval "$(mise activate bash)"
+eval "$(mise completions bash)"
 mise doctor
