@@ -147,6 +147,11 @@ export EZA_TREE_IGNORE_GLOB=$(
 )
 # /Configure eza
 
+# Configure mise
+eval "$(~/.local/bin/mise activate bash)"
+eval "$(~/.local/bin/mise completions bash)"
+# /Configure mise
+
 # Enable programmable completion features (you don't need to enable
 # this, if it's already enabled in /etc/bash.bashrc and /etc/profile
 # sources /etc/bash.bashrc).
