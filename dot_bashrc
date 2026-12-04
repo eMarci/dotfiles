@@ -9,6 +9,11 @@ fi
 
 shopt -s nullglob globstar histappend checkwinsize
 
+# Configure mise
+eval "$(~/.local/bin/mise activate bash)"
+eval "$(~/.local/bin/mise completions bash)"
+# /Configure mise
+
 NON_TMUX_TERMS_PATTERN='^(vscode)$'
 
 if [[ $TERM_PROGRAM =~ $NON_TMUX_TERMS_PATTERN ]]; then
@@ -146,11 +151,6 @@ export EZA_TREE_IGNORE_GLOB=$(
     join "${eza_tree_ignore_patterns[@]}"
 )
 # /Configure eza
-
-# Configure mise
-eval "$(~/.local/bin/mise activate bash)"
-eval "$(~/.local/bin/mise completions bash)"
-# /Configure mise
 
 # Enable programmable completion features (you don't need to enable
 # this, if it's already enabled in /etc/bash.bashrc and /etc/profile
