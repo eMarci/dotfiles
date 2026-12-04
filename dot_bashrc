@@ -83,13 +83,13 @@ export GROFF_NO_SGR=1
 # /Configure man and less
 
 # Configure bat
-eval "$(~/.local/bin/bat --completion bash)"
+eval "$(bat --completion bash)"
 
 # Configure chezmoi
 eval "$(~/.local/bin/chezmoi completion bash)"
 
 # Configure rg
-eval "$(~/.local/bin/rg --generate=complete-bash)"
+eval "$(rg --generate=complete-bash)"
 
 # Configure fzf
 export FZF_DEFAULT_COMMAND='rg --files --hidden --glob "!.git" --no-ignore-vcs'
@@ -107,22 +107,22 @@ export FZF_CTRL_T_OPTS="--walker-skip .git,node_modules,target --preview 'bat -n
 
 export FZF_ALT_C_COMMAND='fd --type d --hidden'
 
-eval "$(~/.local/bin/fzf --bash)"
+eval "$(fzf --bash)"
 # /Configure fzf
 
 # Configure keychain
 eval "$(~/.local/bin/keychain --eval ~/.ssh/identities/**/*.key)"
 
 # Start starship
-eval "$(~/.local/bin/starship init bash)"
-eval "$(~/.local/bin/starship completions bash)"
+eval "$(starship init bash)"
+eval "$(starship completions bash)"
 
 # Configure GitHub CLI
-eval "$(~/.local/bin/gh completion -s bash)"
+eval "$(gh completion -s bash)"
 
-if ! ~/.local/bin/gh auth status >/dev/null 2>&1; then
-    ~/.local/bin/gh auth login --git-protocol ssh --skip-ssh-key \
-    && ~/.local/bin/gh extension install dlvhdr/gh-dash
+if ! gh auth status >/dev/null 2>&1; then
+    gh auth login --git-protocol ssh --skip-ssh-key \
+    && gh extension install dlvhdr/gh-dash
 fi
 # /Configure GitHub CLI
 
