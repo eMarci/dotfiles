@@ -12,4 +12,3 @@ curl -fsSL https://mise.run | sh
 
 command -v mise
 mise --version &>/dev/null
-mise doctor
