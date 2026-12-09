@@ -22,3 +22,4 @@ yq = "4.54.3"
 
 [shell_alias]
 lzd = "lazydocker"
+nnn = "nnn-static"
