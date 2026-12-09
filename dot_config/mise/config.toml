@@ -18,6 +18,7 @@ lazydocker = "0.25.2"
 ripgrep = "16.0.0"
 starship = "1.27.0"
 tmux = "3.8"
+yq = "4.54.3"
 
 [shell_alias]
 lzd = "lazydocker"
