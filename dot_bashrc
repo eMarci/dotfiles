@@ -116,7 +116,7 @@ eval "$(fzf --bash)"
 # /Configure fzf
 
 # Configure keychain
-eval "$(~/.local/bin/keychain --eval ~/.ssh/identities/**/*.key)"
+eval "$(keychain --eval ~/.ssh/identities/**/*.key)"
 
 # Start starship
 eval "$(starship init bash)"
