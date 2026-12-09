@@ -2,7 +2,7 @@
 
 set -eo pipefail
 
-# Installed version: {{ output "mise" "version" "--json" | fromJson | jq ".version" | first }}
+# Installed version: {{ if lookPath "mise" }}{{ output "mise" "version" "--json" | fromJson | jq ".version" | first }}{{ else }}none{{ end }}
 # https://mise.jdx.dev/installing-mise.html#installer-options
 export MISE_INSTALL_PATH="${HOME}/.local/bin/mise" # Executable path. Defaults to ~/.local/bin/mise.
 export MISE_VERSION='v2026.12.1'
