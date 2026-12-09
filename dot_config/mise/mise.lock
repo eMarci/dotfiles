@@ -222,6 +222,99 @@ url = "https://github.com/cli/cli/releases/download/v2.106.0/gh_2.106.0_windows_
 url_api = "https://api.github.com/repos/cli/cli/releases/assets/793445150"
 provenance = "github-attestations"
 
+[[tools."github:danielrobbins/keychain"]]
+version = "2.9.8"
+backend = "github:danielrobbins/keychain"
+specifiers = ["2.9.8"]
+
+[tools."github:danielrobbins/keychain"."platforms.linux-arm64"]
+checksum = "sha256:5445096885e6a44fcbf2e2119ea3c6ebe282cb5248eb2d94c471d134462ae45a"
+checksum_source = "mise-versions"
+url = "https://github.com/danielrobbins/keychain/releases/download/2.9.8/keychain-2.9.8.tar.gz"
+url_api = "https://api.github.com/repos/danielrobbins/keychain/releases/assets/311661615"
+
+[tools."github:danielrobbins/keychain"."platforms.linux-arm64-musl"]
+checksum = "sha256:5445096885e6a44fcbf2e2119ea3c6ebe282cb5248eb2d94c471d134462ae45a"
+checksum_source = "mise-versions"
+url = "https://github.com/danielrobbins/keychain/releases/download/2.9.8/keychain-2.9.8.tar.gz"
+url_api = "https://api.github.com/repos/danielrobbins/keychain/releases/assets/311661615"
+
+[tools."github:danielrobbins/keychain"."platforms.linux-x64"]
+checksum = "sha256:5445096885e6a44fcbf2e2119ea3c6ebe282cb5248eb2d94c471d134462ae45a"
+checksum_source = "mise-versions"
+url = "https://github.com/danielrobbins/keychain/releases/download/2.9.8/keychain-2.9.8.tar.gz"
+url_api = "https://api.github.com/repos/danielrobbins/keychain/releases/assets/311661615"
+
+[tools."github:danielrobbins/keychain"."platforms.linux-x64-musl"]
+checksum = "sha256:5445096885e6a44fcbf2e2119ea3c6ebe282cb5248eb2d94c471d134462ae45a"
+checksum_source = "mise-versions"
+url = "https://github.com/danielrobbins/keychain/releases/download/2.9.8/keychain-2.9.8.tar.gz"
+url_api = "https://api.github.com/repos/danielrobbins/keychain/releases/assets/311661615"
+
+[tools."github:danielrobbins/keychain"."platforms.macos-arm64"]
+checksum = "sha256:5445096885e6a44fcbf2e2119ea3c6ebe282cb5248eb2d94c471d134462ae45a"
+checksum_source = "mise-versions"
+url = "https://github.com/danielrobbins/keychain/releases/download/2.9.8/keychain-2.9.8.tar.gz"
+url_api = "https://api.github.com/repos/danielrobbins/keychain/releases/assets/311661615"
+
+[tools."github:danielrobbins/keychain"."platforms.macos-x64"]
+checksum = "sha256:5445096885e6a44fcbf2e2119ea3c6ebe282cb5248eb2d94c471d134462ae45a"
+checksum_source = "mise-versions"
+url = "https://github.com/danielrobbins/keychain/releases/download/2.9.8/keychain-2.9.8.tar.gz"
+url_api = "https://api.github.com/repos/danielrobbins/keychain/releases/assets/311661615"
+
+[tools."github:danielrobbins/keychain"."platforms.windows-x64"]
+checksum = "sha256:5445096885e6a44fcbf2e2119ea3c6ebe282cb5248eb2d94c471d134462ae45a"
+checksum_source = "mise-versions"
+url = "https://github.com/danielrobbins/keychain/releases/download/2.9.8/keychain-2.9.8.tar.gz"
+url_api = "https://api.github.com/repos/danielrobbins/keychain/releases/assets/311661615"
+
+[[tools."github:jarun/nnn"]]
+version = "5.3"
+backend = "github:jarun/nnn"
+specifiers = ["5.3"]
+
+[tools."github:jarun/nnn"."platforms.linux-arm64"]
+checksum = "sha256:c626d57d0aaa5effe04a7e8c24ec9000bc3aca012461b821ecd3c81f5131bb6d"
+checksum_source = "mise-versions"
+url = "https://github.com/jarun/nnn/releases/download/v5.3/nnn-v5.3.tar.gz"
+url_api = "https://api.github.com/repos/jarun/nnn/releases/assets/515753827"
+
+[tools."github:jarun/nnn"."platforms.linux-arm64-musl"]
+checksum = "sha256:c626d57d0aaa5effe04a7e8c24ec9000bc3aca012461b821ecd3c81f5131bb6d"
+checksum_source = "mise-versions"
+url = "https://github.com/jarun/nnn/releases/download/v5.3/nnn-v5.3.tar.gz"
+url_api = "https://api.github.com/repos/jarun/nnn/releases/assets/515753827"
+
+[tools."github:jarun/nnn"."platforms.linux-x64"]
+checksum = "sha256:98b9c1b653d2090a3b509653a56ad34196044bb7854be81c10befe28167928cf"
+url = "https://github.com/jarun/nnn/releases/download/v5.3/nnn-static-5.3.x86_64.tar.gz"
+url_api = "https://api.github.com/repos/jarun/nnn/releases/assets/515762531"
+
+[tools."github:jarun/nnn"."platforms.linux-x64-musl"]
+checksum = "sha256:ba36a4013f6bea3150e27c6ecfd550ce77abb6c90d6aa376466ec60d17ac3345"
+checksum_source = "mise-versions"
+url = "https://github.com/jarun/nnn/releases/download/v5.3/nnn-musl-static-5.3.x86_64.tar.gz"
+url_api = "https://api.github.com/repos/jarun/nnn/releases/assets/515762610"
+
+[tools."github:jarun/nnn"."platforms.macos-arm64"]
+checksum = "sha256:c626d57d0aaa5effe04a7e8c24ec9000bc3aca012461b821ecd3c81f5131bb6d"
+checksum_source = "mise-versions"
+url = "https://github.com/jarun/nnn/releases/download/v5.3/nnn-v5.3.tar.gz"
+url_api = "https://api.github.com/repos/jarun/nnn/releases/assets/515753827"
+
+[tools."github:jarun/nnn"."platforms.macos-x64"]
+checksum = "sha256:98b9c1b653d2090a3b509653a56ad34196044bb7854be81c10befe28167928cf"
+checksum_source = "mise-versions"
+url = "https://github.com/jarun/nnn/releases/download/v5.3/nnn-static-5.3.x86_64.tar.gz"
+url_api = "https://api.github.com/repos/jarun/nnn/releases/assets/515762531"
+
+[tools."github:jarun/nnn"."platforms.windows-x64"]
+checksum = "sha256:98b9c1b653d2090a3b509653a56ad34196044bb7854be81c10befe28167928cf"
+checksum_source = "mise-versions"
+url = "https://github.com/jarun/nnn/releases/download/v5.3/nnn-static-5.3.x86_64.tar.gz"
+url_api = "https://api.github.com/repos/jarun/nnn/releases/assets/515762531"
+
 [[tools.jq]]
 version = "1.8.2"
 backend = "aqua:jqlang/jq"
