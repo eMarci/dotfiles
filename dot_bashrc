@@ -33,11 +33,14 @@ fi
 
 # Don't put duplicate lines or lines starting with space in the history.
 # See bash(1) for more options
-HISTCONTROL=ignoreboth
+HISTCONTROL=ignoreboth:erasedups
 
 # For setting history length see HISTSIZE and HISTFILESIZE in bash(1)
-HISTSIZE=1000
-HISTFILESIZE=2000
+HISTSIZE=50000
+HISTFILESIZE=100000
+
+# Omit these exact commands from the history file (colon-separated list)
+HISTIGNORE="l:git status:chezmoi status:chezmoi diff:git diff:git diff --cached"
 
 # Make less more friendly for non-text input files, see lesspipe(1)
 [[ -x /usr/bin/lesspipe ]] && eval "$(SHELL=/bin/sh lesspipe)"
@@ -119,8 +122,17 @@ eval "$(fzf --bash)"
 eval "$(keychain --eval ~/.ssh/identities/**/*.key)"
 
 # Start starship
+_sync_history() {
+    history -a
+    history -c
+    history -r
+}
+
+starship_precmd_user_func="_sync_history"
+
 eval "$(starship init bash)"
 eval "$(starship completions bash)"
+# /Start starship
 
 # Configure GitHub CLI
 eval "$(gh completion -s bash)"
