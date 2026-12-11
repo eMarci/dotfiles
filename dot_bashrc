@@ -119,7 +119,7 @@ eval "$(fzf --bash)"
 # /Configure fzf
 
 # Configure keychain
-eval "$(keychain --eval ~/.ssh/identities/**/*.key)"
+eval "$(keychain add --eval ~/.ssh/identities/**/*.key)"
 
 # Start starship
 _sync_history() {
