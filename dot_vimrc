@@ -26,3 +26,10 @@ set expandtab
 set smarttab
 autocmd FileType yaml setlocal shiftwidth=2 softtabstop=2 expandtab smarttab
 autocmd FileType sh setlocal shiftwidth=4 softtabstop=4 expandtab smarttab
+
+syntax on
+
+augroup keychainrc_ini
+  autocmd!
+  autocmd BufRead,BufNewFile .keychainrc setfiletype dosini
+augroup END
