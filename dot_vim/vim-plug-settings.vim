@@ -5,6 +5,7 @@ endif
 
 call plug#begin()
 
+Plug 'alker0/chezmoi.vim'
 Plug 'nordtheme/vim'
 Plug 'vim-airline/vim-airline'
 
