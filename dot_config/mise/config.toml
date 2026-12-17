@@ -22,15 +22,27 @@ starship = "1.28.0"
 tmux = "3.8"
 yq = "4.55.1"
 
-# complete "tool_name" run="mise ls --global --json | jq -r 'keys[]'"
 [tasks.bump]
 description = "Bump the version of a globally installed tool"
 usage = '''
-arg "<tool_name>" help="Full name of the tool, including the backend if it's not the default"
-complete "tool_name" run="mise -C ~ ls --global --json | mise x -- jq -r 'keys[]'"
+arg "<tool_name>" help="Full name of the tool, including the backend if it's not the default."
+arg "[tool_version]" help="Version requested for install; The version will be pinned to the exact resolved version.\nCompletions show the latest 10 versions."
+complete "tool_name" run="mise --quiet -C ~ ls --global --json | mise x -- jq -r 'keys[]'"
+complete "tool_version" run="mise --quiet -C ~ list-all {% raw %}{{ words[PREV] | shell_quote }}{% endraw %} | tail -n 10"
 '''
-dir = "{{ config_root }}"
 run = '''
-echo 'Bumping version of {{ usage.tool_name }}'
+#!/usr/bin/env bash
 
+CONFIG_JSON="$(mise --quiet -C ~ ls --global --json)"
+if ! jq -en --argjson config "$CONFIG_JSON" --arg name "$usage_tool_name" '$config | has($name)' &>/dev/null; then
+    echo "Tool '$usage_tool_name' is not in the global config file" >&2
+    exit 1
+fi
+
+target="$usage_tool_name"
+if [[ -n "$usage_tool_version:-}" ]]; then
+    target="${target}@${usage_tool_version}"
+fi
+
+mise -C ~ upgrade --global --bump --pin "${target}"
 '''
