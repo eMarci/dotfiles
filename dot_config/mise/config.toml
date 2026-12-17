@@ -21,3 +21,16 @@ shfmt = "3.15.0"
 starship = "1.28.0"
 tmux = "3.8"
 yq = "4.55.1"
+
+# complete "tool_name" run="mise ls --global --json | jq -r 'keys[]'"
+[tasks.bump]
+description = "Bump the version of a globally installed tool"
+usage = '''
+arg "<tool_name>" help="Full name of the tool, including the backend if it's not the default"
+complete "tool_name" run="mise -C ~ ls --global --json | mise x -- jq -r 'keys[]'"
+'''
+dir = "{{ config_root }}"
+run = '''
+echo 'Bumping version of {{ usage.tool_name }}'
+
+'''
