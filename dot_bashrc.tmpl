@@ -20,6 +20,12 @@ if [[ $TERM_PROGRAM =~ $NON_TMUX_TERMS_PATTERN ]]; then
     SKIP_TMUX=yes
 fi
 
+{{- if not (index . "startInTmux") }}
+
+# Set by .data.startInTmux in the user's chezmoi config
+SKIP_TMUX=yes
+{{- end }}
+
 if [[ -t 1 && -z $TMUX && -z $SKIP_TMUX ]]; then
     SESSION_NAME='main'
 
