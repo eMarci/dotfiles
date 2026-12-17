@@ -23,7 +23,7 @@ tmux = "3.8"
 yq = "4.55.1"
 
 [tasks.bump]
-description = "Bump the version of a globally installed tool"
+description = "Bump the version of a globally installed tool.\nSpecify the full tool name, and optionally a specific version that you want installed.\n\nNote that this tasks allows downgrading to specific versions, though that is not encouraged."
 usage = '''
 arg "<tool_name>" help="Full name of the tool, including the backend if it's not the default."
 arg "[tool_version]" help="Version requested for install; The version will be pinned to the exact resolved version.\nCompletions show the latest 10 versions."
