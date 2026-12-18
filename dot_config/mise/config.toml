@@ -26,7 +26,7 @@ tmux = "3.8"
 yq = "4.55.1"
 
 [tasks.bump]
-lock = "{{ mise_config_dir }}"
+lock = ["{{ mise_config_dir }}", "chezmoi"]
 timeout = "2m"
 description = "Bump the version of a globally installed tool.\nSpecify the full tool name, and optionally a specific version that you want installed.\n\nNote that this tasks allows downgrading to specific versions, though that is not encouraged."
 usage = '''
@@ -37,6 +37,15 @@ complete "tool_version" run="mise --quiet -C ~ list-all {% raw %}{{ words[PREV] 
 '''
 run = '''
 #!/usr/bin/env bash
+
+set -e
+
+if ! chezmoi verify; then
+    echo "Chezmoi target state is dirty; clean up before proceeding" >&2
+    echo "Status:" >&2
+    chezmoi status >&2
+    exit 1
+fi
 
 CONFIG_JSON="$(mise --quiet -C ~ ls --global --json)"
 if ! jq -en --argjson config "$CONFIG_JSON" --arg name "$usage_tool_name" '$config | has($name)' &>/dev/null; then
@@ -50,4 +59,7 @@ if [[ -n "${usage_tool_version:-}" ]]; then
 fi
 
 mise -C ~ upgrade --global --bump --pin "${target}"
+
+chezmoi re-add "{{ mise_config_dir }}"
+chezmoi apply
 '''
