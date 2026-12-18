@@ -8,4 +8,6 @@ cd ~
 mise install --locked
 eval "$(mise activate bash)"
 eval "$(mise completions bash)"
-mise doctor
+if ! mise doctor --json | jq -e '(.problems | length == 0) and (.warnings | length == 0)' &>/dev/null; then
+    mise doctor
+fi
