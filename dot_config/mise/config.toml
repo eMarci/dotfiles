@@ -26,6 +26,8 @@ tmux = "3.8"
 yq = "4.55.1"
 
 [tasks.bump]
+lock = "{{ mise_config_dir }}"
+timeout = "2m"
 description = "Bump the version of a globally installed tool.\nSpecify the full tool name, and optionally a specific version that you want installed.\n\nNote that this tasks allows downgrading to specific versions, though that is not encouraged."
 usage = '''
 arg "<tool_name>" help="Full name of the tool, including the backend if it's not the default."
