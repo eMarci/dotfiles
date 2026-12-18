@@ -1,2 +1,2 @@
 [tools]
-lefthook = "2.3.3"
+lefthook = { version = "2.3.3", rename_exe = "lefthook" }
