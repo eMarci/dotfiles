@@ -5,6 +5,9 @@ disable_update_warning = true
 [settings.write_targets]
 tools = "~/.config/mise/config.local.toml"
 
+[settings.task]
+lock_timeout = "10s"
+
 [tools]
 bat = "0.27.0"
 eza = "0.23.5"
