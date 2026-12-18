@@ -47,6 +47,9 @@ fi
 '''
 
 [tasks.bump]
+depends = [
+    { task = "cv", args = ["--print-status"] }
+]
 lock = ["{{ mise_config_dir }}", "chezmoi"]
 timeout = "2m"
 description = "Bump the version of a globally installed tool.\nSpecify the full tool name, and optionally a specific version that you want installed.\n\nNote that this tasks allows downgrading to specific versions, though that is not encouraged."
@@ -60,13 +63,6 @@ run = '''
 #!/usr/bin/env bash
 
 set -e
-
-if ! chezmoi verify; then
-    echo "Chezmoi target state is dirty; clean up before proceeding" >&2
-    echo "Status:" >&2
-    chezmoi status >&2
-    exit 1
-fi
 
 CONFIG_JSON="$(mise --quiet -C ~ ls --global --json)"
 if ! jq -en --argjson config "$CONFIG_JSON" --arg name "$usage_tool_name" '$config | has($name)' &>/dev/null; then
