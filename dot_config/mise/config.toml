@@ -40,7 +40,7 @@ if ! jq -en --argjson config "$CONFIG_JSON" --arg name "$usage_tool_name" '$conf
 fi
 
 target="$usage_tool_name"
-if [[ -n "$usage_tool_version:-}" ]]; then
+if [[ -n "${usage_tool_version:-}" ]]; then
     target="${target}@${usage_tool_version}"
 fi
 
