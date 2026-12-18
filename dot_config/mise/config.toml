@@ -25,6 +25,27 @@ starship = "1.28.0"
 tmux = "3.8"
 yq = "4.55.1"
 
+[tasks.cv]
+lock = ["chezmoi"]
+timeout = "10s"
+hide = true
+description = "Run `chezmoi verify` and exit with 1 if the target state has pending changes."
+usage = '''
+flag "-p --print-status" help="Run `chezmoi status` and print its output."
+'''
+run = '''
+#!/usr/bin/env bash
+
+if ! chezmoi verify; then
+    echo 'Chezmoi target state is dirty; clean up before proceeding' >&2
+    if [[ -n "${usage_print_status:-}" ]]; then
+        echo 'Status:' >&2
+        chezmoi status >&2
+    fi
+    exit 1
+fi
+'''
+
 [tasks.bump]
 lock = ["{{ mise_config_dir }}", "chezmoi"]
 timeout = "2m"
