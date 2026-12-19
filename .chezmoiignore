@@ -1,3 +1,5 @@
 LICENSE
 README.md
 install.sh
+mise.lock
+mise.toml
