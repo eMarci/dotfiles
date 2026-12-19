@@ -6,3 +6,4 @@ mise.lock
 mise.toml
 mise-tasks/
 mise-tasks/**
+lefthook.yml
