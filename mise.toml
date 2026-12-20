@@ -1,0 +1,4 @@
+[tasks.lint]
+timeout = "1m"
+description = "Run all linting tasks."
+depends = ["lint:*"]
