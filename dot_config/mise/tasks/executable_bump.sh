@@ -13,7 +13,7 @@
 set -e
 
 CONFIG_JSON="$(mise --quiet -C ~ ls --global --json)"
-if ! jq -en --argjson config "$CONFIG_JSON" --arg name "$usage_tool_name" '$config | has($name)' &>/dev/null; then
+if ! jq -en --argjson config "$CONFIG_JSON" --arg name "${usage_tool_name:?}" '$config | has($name)' &>/dev/null; then
     echo "Tool '$usage_tool_name' is not in the global config file" >&2
     exit 1
 fi
