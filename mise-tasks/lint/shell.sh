@@ -56,7 +56,6 @@ main() {
         printf '\t%s\n' "${BAD_FILES[@]}"
         exit 1
     fi
-
 }
 
 if ! (return &>/dev/null); then
