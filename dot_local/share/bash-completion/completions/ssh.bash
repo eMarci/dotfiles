@@ -1,5 +1,4 @@
 __list_hosts() {
-    local results=()
     local files=()
     local confirmed_files=()
     [[ -r "$HOME/.ssh/config" ]] && files+=("$HOME/.ssh/config")
@@ -44,7 +43,7 @@ __list_hosts() {
 }
 
 __fzf_ssh_hosts() {
-    _fzf_complete +m -- "$@" < <(__list_hosts)
+    _fzf_complete +m < <(__list_hosts)
 }
 
 _fzf_complete_ssh_notrigger() {
