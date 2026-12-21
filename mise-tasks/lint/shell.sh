@@ -6,52 +6,59 @@
 
 verbose() {
     if [[ -n "${usage_verbose:-}" ]]; then
-        echo "$1" >&2
-        shift 1
-        if [[ "$#" -ne 0 ]]; then
-            printf '%s\n' "$@" >&2
-        fi
+        printf '%s\n' "$@"
     fi
 }
 
-SHELLCHECK_FLAGS=(--check-sourced --format=json --severity=style)
-verbose "Shellcheck flags: ${SHELLCHECK_FLAGS[*]}"
+SHELLCHECK_FLAGS=(--severity=style)
 
-FILES=
-if ! mapfile -t FILES < <(fd --color never '\.(ba)?sh(.tmpl)?$'); then
-    echo "Failed to read target files" >&2
-    exit 1
-fi
-verbose "Scanning files:" "${FILES[@]}"
+main() {
+    verbose "Shellcheck flags: ${SHELLCHECK_FLAGS[*]}"
 
-BAD_FILES=()
-script=
-result=
-for script in "${FILES[@]}"; do
-    verbose "Scanning '$script'"
-    if [[ "$script" == *.tmpl ]]; then
-        verbose "Script is a Go template (*.tmpl), executing template via chezmoi"
-        result="$(shellcheck "${SHELLCHECK_FLAGS[@]}" <(chezmoi execute-template < "$script"))"
-    else
-        result="$(shellcheck "${SHELLCHECK_FLAGS[@]}" "$script")"
+    FILES=()
+    mapfile -d '' -t FILES < <(fd --print0 --color never '\.(ba)?sh(\.tmpl)?$')
+    # Wait for the exit code of the `fd` process substitution
+    if ! wait "$!"; then
+        echo "Failed to collect target files"
+        exit 1
     fi
+    verbose "Scanning files:" "${FILES[@]}"
 
-    if ! jq -e type <<<"$result" &>/dev/null; then
-        echo "While scanning file '$script', shellcheck output was invalid JSON. Got:"
-        echo "$result"
+    BAD_FILES=()
+    for script in "${FILES[@]}"; do
+        verbose "Scanning '$script'"
+
+        if [[ "$script" == *.tmpl ]]; then
+            verbose "Script is a Go template (*.tmpl), executing template via chezmoi"
+
+            if ! rendered="$(chezmoi execute-template --init --file "$script")"; then
+                echo "Failed to render template: '$script'"
+                BAD_FILES+=("$script")
+                continue
+            fi
+
+            if ! shellcheck "${SHELLCHECK_FLAGS[@]}" - <<<"$rendered"; then
+                BAD_FILES+=("$script")
+                continue
+            fi
+        else
+            if ! shellcheck "${SHELLCHECK_FLAGS[@]}" "$script"; then
+                BAD_FILES+=("$script")
+                continue
+            fi
+        fi
+
+        verbose "Script '$script' is OK"
+    done
+
+    if (( ${#BAD_FILES[@]} > 0 )); then
+        echo "Found errors in these files:"
+        printf '\t%s\n' "${BAD_FILES[@]}"
         exit 1
     fi
 
-    verbose "Scan result was valid JSON"
+}
 
-    if jq -en --argjson result "$result" '($result | length) > 0' &>/dev/null; then
-        BAD_FILES+=("$script")
-    fi
-
-    verbose "Script '$script' is OK"
-done
-
-if (( ${#BAD_FILES[@]} > 0 )); then
-    echo "Found errors in these files:"
-    printf '%s\n' "${BAD_FILES[@]}"
+if ! (return &>/dev/null); then
+    main "$@" >&2
 fi
