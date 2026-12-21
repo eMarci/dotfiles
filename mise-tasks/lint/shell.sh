@@ -14,7 +14,7 @@ verbose() {
     fi
 }
 
-SHELLCHECK_FLAGS=( --check-sourced --format=json --severity=style)
+SHELLCHECK_FLAGS=(--check-sourced --format=json --severity=style)
 verbose "Shellcheck flags: ${SHELLCHECK_FLAGS[*]}"
 
 FILES=
