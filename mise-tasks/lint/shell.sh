@@ -37,12 +37,12 @@ main() {
                 continue
             fi
 
-            if ! shellcheck "${SHELLCHECK_FLAGS[@]}" - <<<"$rendered"; then
+            if ! shellcheck "${SHELLCHECK_FLAGS[@]}" - <<<"$rendered" &>/dev/null; then
                 BAD_FILES+=("$script")
                 continue
             fi
         else
-            if ! shellcheck "${SHELLCHECK_FLAGS[@]}" "$script"; then
+            if ! shellcheck "${SHELLCHECK_FLAGS[@]}" "$script" &>/dev/null; then
                 BAD_FILES+=("$script")
                 continue
             fi
