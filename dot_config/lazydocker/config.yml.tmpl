@@ -12,7 +12,12 @@ customCommands:
     - name: commit
       shell: true
       attach: false
-      command: 'docker commit {{ "{{ .Container.ID  }}" }} "{{ "{{ .Container.Name  }}:{{ now | date \"2006-01-02_15-04-05\" }}" }}"'
+      command: >-
+        docker commit
+        {{ "{{ .Container.ID  }}" }}
+        "{{
+          "{{ .Container.Name  }}:{{ now | date \"2006-01-02_15-04-05\" }}"
+        }}"
   images:
     - name: inspect
       shell: true
@@ -22,10 +27,29 @@ customCommands:
     - name: browse content
       shell: true
       attach: true
-      command: 'docker run --rm -it -e NERD_FONT -v "{{ "{{ .Volume.Name }}:/data" }}" martonendredi/nnn-explorer:latest -CdHiU /data'
+      command: >-
+        docker run
+        --rm -it
+        -e NERD_FONT
+        -v "{{ "{{ .Volume.Name }}:/data" }}"
+        martonendredi/nnn-explorer:latest
+        -CdHiU /data'
   networks:
     - name: attach container
       shell: true
       attach: true
-      command: >
-        docker network connect "{{ "{{ .Network.Name }}" }}" "$(docker ps --all --format json | jq -r -s 'map(select(.Networks | split(",") | index("test") | not)) | .[] | [.Names, .Image, .ID] | @tsv' | column -t -s $'\t' | fzf --preview 'docker container inspect {1} | jq --color-output ".[]"' --preview-window=up --accept-nth=1 --bind 'ctrl-alt-j:preview-down' --bind 'ctrl-alt-k:preview-up')"
+      command: >-
+        docker network connect
+        "{{ "{{ .Network.Name }}" }}"
+        "$(
+          docker ps --all --format json
+          | jq -r -s '
+            map(select(.Networks | split(",") | index("test") | not))
+            | .[] | [.Names, .Image, .ID] | @tsv'
+          | column -t -s $'\t'
+          | fzf --preview
+            'docker container inspect {1} | jq --color-output ".[]"'
+            --preview-window=up --accept-nth=1
+            --bind 'ctrl-alt-j:preview-down'
+            --bind 'ctrl-alt-k:preview-up'
+        )"
