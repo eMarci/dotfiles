@@ -2,16 +2,32 @@ source ~/.vim/vim-plug-settings.vim
 
 set termguicolors
 
+" Nord theme overrides
+augroup NordOverrides
+  autocmd!
+  autocmd ColorScheme nord highlight Normal guibg=NONE ctermbg=NONE
+  autocmd ColorScheme nord highlight NonText guifg=#6e7681 ctermfg=grey
+  autocmd ColorScheme nord highlight EndOfBuffer guifg=#6e7681 ctermfg=grey
+  autocmd ColorScheme nord highlight ColorColumn ctermbg=236 guibg=#353c4a
+augroup END
+
 colorscheme nord
-highlight Normal guibg=NONE ctermbg=NONE
-highlight NonText guifg=#6e7681 ctermfg=grey
-highlight EndOfBuffer guifg=#6e7681 ctermfg=grey
+
 let g:airline_powerline_fonts = 1
 let g:airline#extensions#whitespace#enabled = 0
 set noshowmode
 set noruler
 set cursorline
 set number
+
+set colorcolumn=80
+augroup CustomColorColumn
+  autocmd!
+  autocmd FileType yaml,yaml.chezmoitmpl setlocal colorcolumn=80
+  autocmd FileType sh setlocal colorcolumn=80
+  autocmd FileType gitcommit setlocal colorcolumn=50,72
+  autocmd FileType markdown,text setlocal colorcolumn=
+augroup END
 
 highlight ExtraWhitespace guibg=#bf616a
 match ExtraWhitespace /\s\+$/
