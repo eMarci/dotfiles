@@ -60,21 +60,13 @@ size:
   unit_giga: {foreground: "#c4a7e7"}
   unit_huge: {foreground: "#9ccfd8"}
 
-    # users:
-    #   user_you: {foreground: "#f6c177"}
-    #   user_root: {foreground: "#eb6f92"}
-    #   user_other: {foreground: "#c4a7e7"}
-    #   group_yours: {foreground: "#524f67"}
-    #   group_other: {foreground: "#6e6a86"}
-    #   group_root: {foreground: "#eb6f92"}
-
 users:
-  user_you: { foreground: "#C6D0F5" }
-  user_root: { foreground: "#E78284" }
-  user_other: { foreground: "#CA9EE6" }
-  group_yours: { foreground: "#B5BFE2" }
-  group_other: { foreground: "#838BA7" }
-  group_root: { foreground: "#E78284" }
+  user_you: {foreground: "#C6D0F5"}
+  user_root: {foreground: "#E78284"}
+  user_other: {foreground: "#CA9EE6"}
+  group_yours: {foreground: "#B5BFE2"}
+  group_other: {foreground: "#838BA7"}
+  group_root: {foreground: "#E78284"}
 
 links:
   normal: {foreground: "#9ccfd8"}
