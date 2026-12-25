@@ -24,3 +24,10 @@ shfmt = "3.15.0"
 starship = "1.28.1"
 tmux = "3.8"
 yq = "4.55.1"
+
+[shell_alias]
+"?" = "type -a"
+l = "eza --icons=always --all --long --group-directories-last --binary --smart-group --header --octal-permissions --no-time"
+tree = "eza --tree --all --group-directories-last --ignore-glob \"${EZA_TREE_IGNORE_GLOB}\""
+grep = "rg --color=auto"
+dash = "gh dash"

@@ -51,11 +51,6 @@ HISTIGNORE="l:git status:chezmoi status:chezmoi diff:git diff:git diff --cached"
 # Make less more friendly for non-text input files, see lesspipe(1)
 [[ -x /usr/bin/lesspipe ]] && eval "$(SHELL=/bin/sh lesspipe)"
 
-# Load aliases
-if [[ -f ~/.bash_aliases ]]; then
-    . ~/.bash_aliases
-fi
-
 # Load custom environment variables
 if [[ -f ~/.bash_env ]]; then
     . ~/.bash_env
