@@ -49,3 +49,10 @@ augroup keychainrc_ini
   autocmd!
   autocmd BufRead,BufNewFile .keychainrc setfiletype dosini
 augroup END
+
+{{- if (index . "systemHasClipboardProvider") }}
+
+if has('clipboard')
+    set clipboard=unnamedplus
+endif
+{{- end }}
