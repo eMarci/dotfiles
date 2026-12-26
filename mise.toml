@@ -12,3 +12,9 @@ lefthook = { version = "2.3.3", symlink_bins = true }
 timeout = "1m"
 description = "Run all linting tasks."
 depends = ["lint:*"]
+
+[tasks.fmt]
+timeout = "1m"
+description = "Run all formatting tasks."
+usage = 'flag "--dry-run" help="Check formatting without modifying files. Chezmoi templates are never modified."'
+depends = ["fmt:* {% if usage.dry_run %}--dry-run{% endif %}"]
