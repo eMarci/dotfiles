@@ -4,7 +4,7 @@ __list_hosts() {
     [[ -r "$HOME/.ssh/config" ]] && files+=("$HOME/.ssh/config")
 
     local current includes
-    while (( ${#files[@]} )); do
+    while ((${#files[@]})); do
         includes=()
 
         readarray -d ' ' -t includes < <(rg -i include "${files[0]}" | cut -d' ' -f2- | tr -d '\n')
@@ -22,7 +22,7 @@ __list_hosts() {
     done
 
     local opts
-    if (( ${#confirmed_files[@]} )); then
+    if ((${#confirmed_files[@]})); then
         opts=$(
             awk '
                 # Strip inline comments

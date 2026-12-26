@@ -64,8 +64,8 @@ main() {
         debug "Script '$script' is OK"
     done
 
-    if (( ${#BAD_FILES[@]} > 0 )); then
-        if [[ -n "${usage_verbose:-}" ]] && (( ${#LINT_OUTPUTS[@]} > 0 )); then
+    if ((${#BAD_FILES[@]} > 0)); then
+        if [[ -n "${usage_verbose:-}" ]] && ((${#LINT_OUTPUTS[@]} > 0)); then
             printf '%s\n' "${LINT_OUTPUTS[@]}"
         fi
 

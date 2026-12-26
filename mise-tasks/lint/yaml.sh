@@ -51,7 +51,7 @@ main() {
         verbose "File '$file' is OK"
     done
 
-    if (( ${#BAD_FILES[@]} > 0 )); then
+    if ((${#BAD_FILES[@]} > 0)); then
         echo "Found errors in these files:"
         printf '\t%s\n' "${BAD_FILES[@]}"
         exit 1
