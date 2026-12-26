@@ -2,7 +2,30 @@
 
 My personal `dotfiles` repository, managed by [chezmoi](https://github.com/twpayne/chezmoi).
 
-## Apps
+> Use this repo as-is at your own risk. If you want to fork and customize it, you're more than welcome to do so!
+
+## Philosophy
+
+I've always found it annoying to have to manage configuration, scripts and tooling across multiple systems, or to have to set up a dev environment at a new job from scratch.
+This repository's goal is to make that as seamless as possible.
+For convenience, I wanted to use one single package manager that is portable across different systems.
+
+Supporting every single system and CPU architecture is impossible, so this repo focuses on a specific subset. It is possible that this repo will work on other systems, but unless explicitly declared here, it is not guaranteed.
+
+List of currently supported systems:
+
+- Ubuntu (24.04+)
+- Debian
+
+Since most work laptops today run Windows, this repo also aims to support WSL, though WSL-specific features and configuration is optional and can be opted out of during `chemzoi init`.
+
+I decided to use `mise` as the package manager for my tooling. It provides a single, stable interface to installing all of my tools and configuration.
+
+Dotfile management is done by `chezmoi`.
+
+Since most of this configuration is self-documenting (or comments are included), I will not duplicate shell alias or task descriptions in this file.
+
+## Tools
 
 The current list of included apps (and relevant plugins) are as follows:
 
@@ -13,16 +36,23 @@ The current list of included apps (and relevant plugins) are as follows:
 - [(GitHub) cli/cli](https://github.com/cli/cli)
   - [dlvhdr/gh-dash](https://github.com/dlvhdr/gh-dash)
 - [danielrobbins/keychain](https://github.com/danielrobbins/keychain)
+- [jarun/nnn](https://github.com/jarun/nnn)
+- [jqlang/jq](https://github.com/jqlang/jq)
 - [jesseduffield/lazydocker](https://github.com/jesseduffield/lazydocker)
 - [BurntSushi/ripgrep](https://github.com/BurntSushi/ripgrep)
+- [koalaman/shellcheck](https://github.com/koalaman/shellcheck)
+- [mvdan/sh (shfmt)](https://github.com/mvdan/sh)
 - [starship/starship](https://github.com/starship/starship)
 - [tmux/tmux](https://github.com/tmux/tmux)
   - [tmux-plugins/tpm](https://github.com/tmux-plugins/tpm)
   - [tmux-plugins/tmux-sensible](https://github.com/tmux-plugins/tmux-sensible)
   - [nordtheme/tmux](https://github.com/nordtheme/tmux)
+- [mikefarah/yq](https://github.com/mikefarah/yq)
 - [junegunn/vim-plug](https://junegunn/vim-plug)
   - [nordtheme/vim](https://github.com/nordtheme/vim)
   - [vim-airline/vim-airline](https://github.com/vim-airline/vim-airline)
+
+`mise` is configured to install new tools to `~/.config/mise/config.local.toml` by default, see `dot_config/mise/config.toml`. This is configured so that you can install your own tools locally, without polluting the dotfiles repository. If you want to install something to the global config, you can run `mise use --path <global-config-file> ...`, then save your changes using `chezmoi re-add ~/.config/mise/`.
 
 ## Theme
 
@@ -37,25 +67,14 @@ there is no built-in Nord theme, so as an alternative, use [this](https://github
 
 ## Installation
 
-The main idea I like to follow is to always use standalone binary releases instead of using `apt`,
-simply because I like to have control over what exactly gets installed (unless I need something quickly).
-
-I also put all of my user-specific installations in `~/.local/`. That means that all completions, man pages,
-and the binaries themselves all live in this directory.
-
-This repository is built mainly around my daily usage of Ubuntu (24.04 LTS) in WSL, so expect some installation
-issues on other systems.
-
 The install scripts don't rely on any package manager, but they do rely on other tools, listed below:
 
 - curl
 - sh
 - git
-- tar
 - bash
 - vim (since we're not installing it manually, it is expected to be installed on the system)
 
-Most of these tools will be available by default on a modern Ubuntu release.
 In the case of minimized environments, such as a container, you will probably need to install some of these via a package manager.
 
 ### Installer script
