@@ -1,4 +1,4 @@
 pre-commit:
   jobs:
     - run: mise run lint
-    - run: shfmt --list --indent 4 --binary-next-line --case-indent .
+    - run: mise run fmt --dry-run
