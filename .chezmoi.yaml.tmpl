@@ -2,3 +2,4 @@ umask: 0o22
 data:
   nerdFont: {{ promptBoolOnce . "nerdFont" "Does your terminal emulator have a Nerd Font configured" true }}
   startInTmux: {{ promptBoolOnce . "startInTmux" "Do you want your terminal to start in tmux by default" false }}
+  systemHasClipboardProvider: {{ promptBoolOnce . "systemHasClipboardProvider" "Does your system have a clipboard provider installed" false }}
