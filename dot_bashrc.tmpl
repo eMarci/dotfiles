@@ -7,6 +7,25 @@ if [[ $- != *i* ]]; then
     return
 fi
 
+# Disable default Ctrl+s Ctrl+q
+stty -ixon
+
+_toggle_prefix() {
+    local prefix="$1 "
+    local len="${#prefix}"
+
+    if [[ "$READLINE_LINE" == "$prefix"* ]]; then
+        READLINE_LINE="${READLINE_LINE#"$prefix"}"
+        ((READLINE_POINT = READLINE_POINT > len ? READLINE_POINT - len : 0))
+    else
+        READLINE_LINE="${prefix}${READLINE_LINE}"
+        ((READLINE_POINT += len))
+    fi
+}
+
+bind -x '"\C-s": _toggle_prefix "sudo"'
+bind -x '"\C-q": _toggle_prefix "#"'
+
 shopt -s nullglob globstar histappend checkwinsize
 
 # Configure mise
