@@ -15,7 +15,7 @@ LOCKFILE="${HOME}/.config/mise/mise.lock"
 list_bumps() {
     local outdated_json lockfile_json
     if ! outdated_json="$(mise outdated --bump --json)"; then
-        echo "Failed to get outdated tools JSON" >2
+        echo "Failed to get outdated tools JSON" >&2
         return 1
     fi
 
@@ -34,7 +34,7 @@ list_bumps() {
         --argjson outdated "$outdated_json" \
         --argjson lockfile "$lockfile_json" \
         -f "${MISE_TASK_DIR:?}/render-bumps-tsv.jq" \
-    | column -t -s $'\t'
+        | column -t -s $'\t'
 }
 
 bump_tool() {
