@@ -1,0 +1,33 @@
+name: CI
+
+permissions:
+  contents: read
+
+on: push
+
+jobs:
+  test-e2e:
+    strategy:
+      matrix:
+        runner:
+          - ubuntu-22.04
+          - ubuntu-24.04
+          - ubuntu-26.04
+          - ubuntu-22.04-arm
+          - ubuntu-24.04-arm
+          - ubuntu-26.04-arm
+    name: "test-e2e-${{ matrix.runner }}"
+    runs-on: "${{ matrix.runner }}"
+    env:
+      DEBIAN_FRONTEND: noninteractive
+    steps:
+      - name: Update apt lists
+        run: sudo apt update
+      - name: Install vim
+        run: sudo apt install -y vim
+      - name: Execute installer script
+        env:
+          CI: yes
+        run: |
+          curl -sSL 'https://raw.githubusercontent.com/eMarci/dotfiles/refs/heads/main/install.sh' \
+          | bash -s -- "${GITHUB_REF_NAME:?GitHub ref name is not set}"
