@@ -14,7 +14,7 @@ Supporting every single system and CPU architecture is impossible, so this repo 
 
 List of currently supported systems:
 
-- Ubuntu (24.04+)
+- Ubuntu (22.04+), x86 and ARM
 - Debian
 
 Since most work laptops today run Windows, this repo also aims to support WSL, though WSL-specific features and configuration is optional and can be opted out of during `chemzoi init`.
