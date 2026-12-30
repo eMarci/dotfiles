@@ -22,9 +22,9 @@ jobs:
       DEBIAN_FRONTEND: noninteractive
     steps:
       - name: Update apt lists
-        run: sudo apt update
+        run: sudo apt-get update
       - name: Install vim
-        run: sudo apt install -y vim
+        run: sudo apt-get install -y vim
       - name: Execute installer script
         env:
           CI: yes
