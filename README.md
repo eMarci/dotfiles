@@ -83,6 +83,12 @@ In the case of minimized environments, such as a container, you will probably ne
 curl -L https://raw.githubusercontent.com/eMarci/dotfiles/refs/heads/main/install.sh | bash && exec bash
 ```
 
+To checkout a specific branch right away, e.g. `feat/my-branch`:
+
+```bash
+curl -L https://raw.githubusercontent.com/eMarci/dotfiles/refs/heads/main/install.sh | bash -s -- "feat/my-branch" && exec bash
+```
+
 ## Caveats
 
 GitHub CLI unfortunately only allows interactive login without an access token.
