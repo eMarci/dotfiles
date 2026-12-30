@@ -23,4 +23,12 @@ depends = ["fmt:* {% if usage.dry_run %}--dry-run{% endif %}"]
 [tasks.act]
 description = "Run GitHub actions locally with push event"
 raw_args = true
-run = "act -P ubuntu-22.04=ghcr.io/catthehacker/ubuntu:runner-22.04 -P ubuntu-24.04=ghcr.io/catthehacker/ubuntu:runner-24.04 -P ubuntu-26.04=ghcr.io/catthehacker/ubuntu:runner-26.04"
+run = '''
+act \
+    -P ubuntu-22.04=ghcr.io/catthehacker/ubuntu:runner-22.04 \
+    -P ubuntu-24.04=ghcr.io/catthehacker/ubuntu:runner-24.04 \
+    -P ubuntu-26.04=ghcr.io/catthehacker/ubuntu:runner-26.04 \
+    -P ubuntu-22.04-arm=ghcr.io/catthehacker/ubuntu:runner-22.04 \
+    -P ubuntu-24.04-arm=ghcr.io/catthehacker/ubuntu:runner-24.04 \
+    -P ubuntu-26.04-arm=ghcr.io/catthehacker/ubuntu:runner-26.04
+'''
