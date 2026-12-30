@@ -3,7 +3,14 @@ name: CI
 permissions:
   contents: read
 
-on: push
+on:
+  push:
+    paths-ignore:
+      - README.md
+      - LICENSE
+      - install.sh
+      - mise-tasks/**
+      - lefthook.yml
 
 jobs:
   test-e2e:
