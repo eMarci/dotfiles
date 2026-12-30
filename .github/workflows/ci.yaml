@@ -18,13 +18,14 @@ jobs:
           - ubuntu-26.04-arm
     name: "test-e2e-${{ matrix.runner }}"
     runs-on: "${{ matrix.runner }}"
+    timeout-minutes: 10
     env:
       DEBIAN_FRONTEND: noninteractive
     steps:
       - name: Update apt lists
-        run: sudo apt-get update
+        run: sudo timeout 2m apt-get -o Acquire::Retries=3 update
       - name: Install vim
-        run: sudo apt-get install -y vim
+        run: sudo timeout 2m apt-get -o Acquire::Retries=3 install -y vim
       - name: Execute installer script
         env:
           CI: yes
