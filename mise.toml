@@ -7,6 +7,7 @@ uv = "0.14.0"
 yamlfmt = "0.21.0"
 yamllint = "1.38.0"
 lefthook = { version = "2.3.3", symlink_bins = true }
+act = "0.2.99"
 
 [tasks.lint]
 timeout = "1m"
@@ -18,3 +19,8 @@ timeout = "1m"
 description = "Run all formatting tasks."
 usage = 'flag "--dry-run" help="Check formatting without modifying files. Chezmoi templates are never modified."'
 depends = ["fmt:* {% if usage.dry_run %}--dry-run{% endif %}"]
+
+[tasks.act]
+description = "Run GitHub actions locally with push event"
+raw_args = true
+run = "act -P ubuntu-22.04=ghcr.io/catthehacker/ubuntu:runner-22.04 -P ubuntu-24.04=ghcr.io/catthehacker/ubuntu:runner-24.04 -P ubuntu-26.04=ghcr.io/catthehacker/ubuntu:runner-26.04"
